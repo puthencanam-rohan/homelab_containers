@@ -9,9 +9,9 @@ services:
       - "443:443"  # HTTPS
       - "81:81"    # Admin Panel
     volumes:
-      - ./data/npm_data:/data
-      - ./data/npm_letsencrypt:/etc/letsencrypt
-      - ./data/npm_logs:/var/log/nginx
+      - /data/npm_data:/data
+      - /data/npm_letsencrypt:/etc/letsencrypt
+      - /data/npm_logs:/var/log/nginx
     environment:
       DB_SQLITE_FILE: "/data/database.sqlite" # Using SQLite instead of MySQL for simplicity
       INITIAL_ADMIN_EMAIL: admin@example.com
@@ -31,5 +31,5 @@ services:
     ports:
         - '7880:7880'
     volumes:
-        - ./data/npm_data/logs:/opt/log
-        # - ./data/npm_data/logs/proxy-host-1_access.log:/opt/log/proxy-host-1_access.log
+        - /data/npm_data/logs:/opt/log
+        # - /data/npm_data/logs/proxy-host-1_access.log:/opt/log/proxy-host-1_access.log
